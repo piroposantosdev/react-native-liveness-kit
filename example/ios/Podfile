@@ -1,0 +1,59 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, '15.1'
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'LivenessKitExample' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  target 'LivenessKitExampleTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  post_install do |installer|
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    # onnxruntime-react-native requires iOS 15.1. Force every pod target (and
+    # the generated Pods project) to that minimum so transitive pods that
+    # default lower don't break the build.
+    #
+    # Also disable Xcode 16+/26 "Explicitly Built Modules". Its Clang dependency
+    # scanner runs before the CocoaPods pod targets generate their module maps,
+    # so it fails with "module map file ... not found" (e.g. VisionCamera) on
+    # incremental builds. Reverting to implicit modules is the stable path with
+    # CocoaPods.
+    apply = lambda do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+      config.build_settings['CLANG_ENABLE_EXPLICIT_MODULES'] = 'NO'
+      config.build_settings['SWIFT_ENABLE_EXPLICIT_MODULES'] = 'NO'
+    end
+    installer.pods_project.build_configurations.each(&apply)
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each(&apply)
+    end
+  end
+end

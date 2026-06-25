@@ -1,0 +1,96 @@
+{
+  "name": "react-native-liveness-kit",
+  "version": "0.1.0",
+  "description": "On-device face liveness, gesture verification and age estimation for React Native using ONNX Runtime",
+  "main": "lib/commonjs/index.js",
+  "module": "lib/module/index.js",
+  "types": "lib/typescript/index.d.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "lib",
+    "models",
+    "android",
+    "ios",
+    "*.podspec",
+    "!lib/typescript/example",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__"
+  ],
+  "keywords": [
+    "react-native",
+    "liveness",
+    "anti-spoofing",
+    "face-recognition",
+    "age-estimation",
+    "onnx",
+    "onnxruntime",
+    "on-device",
+    "biometrics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/piroposantosdev/react-native-liveness-kit.git"
+  },
+  "homepage": "https://github.com/piroposantosdev/react-native-liveness-kit#readme",
+  "bugs": {
+    "url": "https://github.com/piroposantosdev/react-native-liveness-kit/issues"
+  },
+  "author": "PiropoSantosDev <piroposantosdev@gmail.com> (https://github.com/piroposantosdev)",
+  "license": "MIT",
+  "scripts": {
+    "build": "bob build",
+    "prepare": "bob build",
+    "typecheck": "tsc --noEmit",
+    "download-models": "node scripts/download-models.js"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3"
+  },
+  "peerDependencies": {
+    "@react-native-community/image-editor": ">=4.3.0",
+    "lucide-react-native": ">=0.400.0",
+    "onnxruntime-react-native": ">=1.20.0",
+    "react": ">=18.0.0",
+    "react-native": ">=0.73.0",
+    "react-native-fs": ">=2.20.0",
+    "react-native-image-picker": ">=7.0.0",
+    "react-native-svg": ">=13.0.0",
+    "react-native-vision-camera": ">=4.0.0",
+    "react-native-worklets-core": ">=1.2.0",
+    "vision-camera-resize-plugin": ">=3.0.0"
+  },
+  "devDependencies": {
+    "@react-native-community/image-editor": "^4.3.0",
+    "@types/react": "^18.2.0",
+    "lucide-react-native": "^1.17.0",
+    "onnxruntime-react-native": "^1.20.0",
+    "react": "18.2.0",
+    "react-native": "0.74.0",
+    "react-native-builder-bob": "^0.30.0",
+    "react-native-fs": "^2.20.0",
+    "react-native-image-picker": "^7.2.3",
+    "react-native-svg": "^15.15.5",
+    "react-native-vision-camera": "^4.0.0",
+    "react-native-worklets-core": "^1.6.3",
+    "typescript": "^5.4.0",
+    "vision-camera-resize-plugin": "^3.2.0"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "exclude": "**/*.d.ts",
+    "targets": [
+      "commonjs",
+      "module",
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+# Sources are published (needed for the `react-native`/`source` entry points),
+# but transient/dev artifacts are not.
+
+# Examples and tooling — NOT shipped to consumers
+example/
+scripts/
+.github/
+
+# Tests and fixtures
+**/__tests__/
+**/__fixtures__/
+**/__mocks__/
+*.test.ts
+*.test.tsx
+
+# Dev config
+.editorconfig
+.eslintrc*
+.prettierrc*
+.watchmanconfig
+tsconfig.json
+tsconfig.build.json
+babel.config.js
+
+# Build noise
+node_modules/
+*.log
+.DS_Store
+
+# IMPORTANT: the models/ folder is intentionally NOT ignored.
+# The bundled .onnx models MUST be published to npm.
+# Do not add `models/` here.
