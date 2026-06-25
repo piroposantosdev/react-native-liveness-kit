@@ -3,6 +3,8 @@ lib/
 *.log
 .DS_Store
 *.tgz
+# npm auth config — reads the token from $NPM_TOKEN; never commit it.
+.npmrc
 
 # Example app — the native projects (android/, ios/) ARE committed so a fresh
 # clone runs with just `npm install` + `pod install`; we ignore only generated
